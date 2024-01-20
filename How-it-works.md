@@ -34,8 +34,9 @@ The main terminal shell running the operating system will continue running and w
 ### Send and receive files
 When using the file exchanging module, you will be prompted with the host machine network stats and info, which may be useful to inform the remote host about your network address and interface information. 
 
-## LC3Compiler
-The compiler may be launched as a standalone application, as with common programming languages compilers such as ```gcc``` and ```javac```. The output object file is generated in the same folder of the source file and with the same name.  As an example, a source file named ```hello_world.lc3``` will be compiled to ```hello_world.obj```.
+# LC3Compiler
+The compiler may be launched as a standalone application, as with common programming languages compilers such as ```gcc``` and ```javac```. The output object file is generated in the same folder of the source file and with the same name.  As an example, a source file named ```hello_world.lc3``` will be compiled to ```hello_world.obj```. Errors are logged to the standard output. 
 
-Errors are logged to the standard output.
+After the code generation phase, the content of the binary output file is printed on screen as per the following screenshot.
+ 
 ![example1](https://github.com/Samuele95/LC3VM/assets/94041647/6c7885a5-3db1-4b4f-bec9-02b6719f3d41)
