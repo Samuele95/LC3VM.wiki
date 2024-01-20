@@ -1,4 +1,4 @@
-## The LC-3 ISA 
+# The LC-3 ISA 
 The choice of the LC-3 ISA Architecture came from the vast availability of docs 
 and resources in the open source community, together with the rather simplicity
 of the overall architecture. Both properties made the choice ideal for the author's
@@ -65,7 +65,7 @@ of the registers in a real LC-3 System. Those enum values can be used as offset
 in an array of "registers" type, in order to simulate a registry memory access 
 from an instruction.
 
-## Compiling source LC3 files to object files
+# LC3Compiler
 The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.\
 \
 The file ```lc3.l``` contains the sequence of regular definitions used to create tokens to be handled by the parser
