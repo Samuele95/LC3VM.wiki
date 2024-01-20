@@ -4,7 +4,7 @@ and resources in the open source community, together with the rather simplicity
 of the overall architecture. Both properties made the choice ideal for the author's
 purpose, which was all about getting a deeper understanding of how an actual 
 virtual machine is actually built on the host system, in all its flavours from a
-basic interpreter as the Java Virtual Machine to the most complexes one as a 
+basic interpreter as the Java Virtual Machine to the most complexe ones as a 
 QEMU/KVM instance.
 
 As an example, here is a sample description of an ADD operation in the LC-3 ISA
