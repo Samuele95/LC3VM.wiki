@@ -81,7 +81,7 @@ LC3 programs written and compiled through the text editor are put inside this fo
 and the user to pick them up for execution. In the command line version of the project, programs may be chosen just typing the index associated to the object file, which is shown on screen. Once the program has been chosen, a separate shell is launched which runs in background. The shell shows the program execution, but in the meanwhile the main process (the OS) continue it's execution and the user can interact with it.
 
 
-# LC3Compiler
+# The LC3Compiler
 The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.
 
 ## Lexical analysis
