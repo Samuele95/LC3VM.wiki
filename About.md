@@ -87,6 +87,9 @@ The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.
 ## Lexical analysis
 The file ```lc3.l``` contains the sequence of regular definitions used to create tokens to be handled by the parser
 
+![LC3LEX](https://github.com/Samuele95/LC3VM/assets/94041647/b4fac64f-f74e-4582-96c1-0c5ad00aaeba)
+
+
 ```
 ### --- LEX SOURCE --- ###
 
@@ -126,6 +129,7 @@ COMMENT    [;][^\n\r]*
 EMPTYLINE  {SPACE}*{COMMENT}?
 ENDLINE    {EMPTYLINE}\r?\n\r?
 ```
+
 ## Syntax analysis
 The LALR grammar for the parser is as follows:
 ```
