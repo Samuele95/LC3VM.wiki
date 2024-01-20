@@ -8,3 +8,9 @@ run in an environment where those functionalities are available. Additionally, t
 ```x-terminal-emulator``` to launch a shell for the program-execution environment. The shell environment is set through 
 the macro ```SH_COMMAND``` in the ```vm/os.h``` file. If you wish to use another kind of terminal emulator, just change the value 
 associated to the macro.
+
+
+## Credits
+The following projects have been embedded to this application, in order to use their functionalities:
+- [gtk-notepad](https://github.com/JadedTuna/gtk-notepad.git) by [JadedTuna](https://github.com/JadedTuna), as an embedded text editor in the GUI version of the program;
+- [texor](https://github.com/kyletolle/texor.git) by [kyletolle](https://github.com/kyletolle) , as an embedded terminal text editor. 
