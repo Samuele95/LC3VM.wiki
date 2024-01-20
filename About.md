@@ -66,8 +66,9 @@ in an array of "registers" type, in order to simulate a registry memory access
 from an instruction.
 
 # LC3Compiler
-The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.\
-\
+The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.
+
+## Lexical analysis
 The file ```lc3.l``` contains the sequence of regular definitions used to create tokens to be handled by the parser
 
 ```
@@ -109,7 +110,7 @@ COMMENT    [;][^\n\r]*
 EMPTYLINE  {SPACE}*{COMMENT}?
 ENDLINE    {EMPTYLINE}\r?\n\r?
 ```
-
+## Syntax analysis
 The LALR grammar for the parser is as follows:
 ```
 ### --- LALR GRAMMAR --- ###
