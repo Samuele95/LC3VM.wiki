@@ -180,5 +180,3 @@ The LALR grammar for the parser is as follows:
 The associated LALR parser is as follows:\
 \
 ![lc3parser](https://github.com/Samuele95/LC3VM/assets/94041647/85ee525e-b2c2-4325-874f-d455ef0a3bf3)
-
-## File exchange
