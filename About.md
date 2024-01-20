@@ -65,6 +65,9 @@ of the registers in a real LC-3 System. Those enum values can be used as offset
 in an array of "registers" type, in order to simulate a registry memory access 
 from an instruction.
 
+### Shared memory
+The system is implemented through a virtual memory hardware, which is shared among all the programs which are launched. Just one process at the time is granted the access to the system memory, therefore if more programs are launched a waiting queue is instantiated. This mechanism makes use of the POSIX semaphore api, to grant correct access to the critical section.
+
 # LC3Compiler
 The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.
 
