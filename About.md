@@ -1,4 +1,4 @@
-# The LC-3 ISA 
+## The LC-3 ISA 
 The choice of the LC-3 ISA Architecture came from the vast availability of docs 
 and resources in the open source community, together with the rather simplicity
 of the overall architecture. Both properties made the choice ideal for the author's
@@ -38,7 +38,7 @@ Architecture, in both Register mode and Immediate mode:
 In the project repository, you can find a .pdf document describing the whole 
 LC-3 ISA Architecture. It is stored inside the "resources" folder.
 
-# Instructions virtualization and implementation
+## Instructions virtualization and implementation
 Every instruction has been encoded through an "uint16_t", since it is 
 guaranteed to be a 16-bit long unsigned integer value, regardless of the host
 machine in which the VM is being run. Similarly, the instruction fields are
@@ -49,7 +49,7 @@ The host machine takes care to zero-extend the 3 bit-parsed REGISTER, the
 4-bit parsed OPCODE or the 5-bit parsed "immediate value two's complement 
 integer" value into the bigger uint8_t type.  
 
-# Memory virtualization and implementation
+## Memory virtualization and implementation
 The LC-3 System memory hardware has been emulated through an user defined
 struct. This struct is composed of an array of uint16_t type, whose length 
 is defined through the macro CPU_REG_NUM and is corresponding to the actual 
@@ -65,4 +65,4 @@ of the registers in a real LC-3 System. Those enum values can be used as offset
 in an array of "registers" type, in order to simulate a registry memory access 
 from an instruction.
 
-# File exchange
+## File exchange
