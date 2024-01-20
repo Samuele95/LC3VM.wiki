@@ -22,3 +22,7 @@ With all the dependencies in place, install with the ```make``` command from a t
 \
 To uninstall the whole program, use the ```make clean``` command.
 
+## How to start
+From the ```LC3VM``` folder, in the terminal shell type: 
+- ```./os gui``` to launch the GTK user interface version of the program;
+- ```./os cline``` to launch the Terminal User Interface version of the program.
