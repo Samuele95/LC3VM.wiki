@@ -5,7 +5,8 @@ of the overall architecture. Both properties made the choice ideal for the autho
 purpose, which was all about getting a deeper understanding of how an actual 
 virtual machine is actually built on the host system, in all its flavours from a
 basic interpreter as the Java Virtual Machine to the most complexe ones as a 
-QEMU/KVM instance.
+QEMU/KVM instance. In the project repository, you can find a .pdf document describing the whole 
+LC-3 ISA Architecture. It is stored inside the ```resources``` folder.
 
 As an example, here is a sample description of an ADD operation in the LC-3 ISA
 Architecture, in both Register mode and Immediate mode:
@@ -35,9 +36,6 @@ Architecture, in both Register mode and Immediate mode:
     NOTE: The immediate value must be sign extended
 
 
-In the project repository, you can find a .pdf document describing the whole 
-LC-3 ISA Architecture. It is stored inside the "resources" folder.
-
 ## Instructions virtualization and implementation
 Every instruction has been encoded through an "uint16_t", since it is 
 guaranteed to be a 16-bit long unsigned integer value, regardless of the host
@@ -48,6 +46,14 @@ we can be sure it is going to represent a byte-long unsigned integer value.
 The host machine takes care to zero-extend the 3 bit-parsed REGISTER, the
 4-bit parsed OPCODE or the 5-bit parsed "immediate value two's complement 
 integer" value into the bigger uint8_t type.  
+
+# The LC3-VM Operating System
+The main process of the program is a basic OS, which gives you an user interface with all the necessary information to
+use the program efficiently. At the start, some basic system details are given, as the location of the virtualized 
+"system volume" from which LC3 programs (object files) can be picked up for execution.\
+The OS shows the user all the relevant information about the system, like for example the number
+of processes launched from the system boot as the location of the system volume or the total amount of hard-drive space used by
+the virtual machine. The amount of virtual memory granted to the program is about 8.0 GB.
 
 ## Memory virtualization and implementation
 The LC-3 System memory hardware has been emulated through an user defined
@@ -66,7 +72,14 @@ in an array of "registers" type, in order to simulate a registry memory access
 from an instruction.
 
 ### Shared memory
-The system is implemented through a virtual memory hardware, which is shared among all the programs which are launched. Just one process at the time is granted the access to the system memory, therefore if more programs are launched a waiting queue is instantiated. This mechanism makes use of the POSIX semaphore api, to grant correct access to the critical section.
+The system is implemented through a virtual memory hardware, which is shared among all the programs which are launched. Just one process at the time is granted the access to the system memory, therefore if more programs are launched a waiting queue is instantiated. This mechanism makes use of the POSIX semaphore api, to grant correct access to the critical section.\
+
+
+## File system
+The system volume is a folder created by the program itself in the current execution path of the program, and it is labeled as ```utils```.
+LC3 programs written and compiled through the text editor are put inside this folder, allowing the Virtual Machine to index them 
+and the user to pick them up for execution. In the command line version of the project, programs may be chosen just typing the index associated to the object file, which is shown on screen. Once the program has been chosen, a separate shell is launched which runs in background. The shell shows the program execution, but in the meanwhile the main process (the OS) continue it's execution and the user can interact with it.
+
 
 # LC3Compiler
 The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.
