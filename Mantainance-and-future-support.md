@@ -1,4 +1,4 @@
-## TODO:
+## TODO
 The following functionalities need to be implemented or fixed in a future update:
 
 - SMP architecture implementation, as an alternative system boot option, in
