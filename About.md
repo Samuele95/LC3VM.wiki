@@ -57,12 +57,108 @@ number of registers in a real LC-3 System memory hardware. The registry number
 address can be seen as an offset in this array. The RAM memory is also emulated 
 through an array of uint16_t type, whose length is computed through the macro 
 MEM_16BIT, set to the maximum size of the LC-3 System memory hardware, corresponding 
-to 65536 bits or 8,0 GB.
-
+to 65536 bits or 8,0 GB.\
+\
 CPU registers have been defined through an enumeration. This enumeration is 
 defined with constants whose numerical values are equal to the binary addresses 
 of the registers in a real LC-3 System. Those enum values can be used as offset 
 in an array of "registers" type, in order to simulate a registry memory access 
 from an instruction.
+
+## Compiling source LC3 files to object files
+The ```lc3compiler``` has been implemented through ```Flex/Bison``` tools.\
+\
+The file ```lc3.l``` contains the sequence of regular definitions used to create tokens to be handled by the parser
+
+```
+### --- LEX SOURCE --- ###
+
+/* Trap interrupts */
+HALT       HALT
+TRAPINT    GETC|IN|OUT|PUTS[P]?
+BR         BR[N|Z|P]
+
+/* Opcode types */
+ADD        ADD
+AND        AND
+OPCODE3I   (LD|ST)R
+OPCODE2R   NOT
+OPCODE2I   ST[I]?|L(EA|D[I]?)
+OPCODE1R   J(MP|SRR)
+OPCODE1I   BR|JSR|TRAP
+
+/* Operand types */
+REGISTER   [rR][0-7]
+IMMED      ([xX][-]?[0-9a-fA-F]+)|([#]?[-]?[0-9]+)  
+LABEL      [A-Za-z][A-Za-z_0-9]*
+STRING     \"([^\"]*|(\\\"))*\"
+UTSTRING   \"[^\n\r]*
+
+
+/* Program directives */
+START      \.ORIG
+FINISH     \.END
+INTASSIGN  .FILL
+STRASSIGN  .STRINGZ
+
+
+/* Operand and white space spec */
+SPACE      [ \t]
+OP_SEP     {SPACE}*,{SPACE}*
+COMMENT    [;][^\n\r]*
+EMPTYLINE  {SPACE}*{COMMENT}?
+ENDLINE    {EMPTYLINE}\r?\n\r?
+```
+
+The LALR grammar for the parser is as follows:
+```
+### --- LALR GRAMMAR --- ###
+
+0 $accept: program $end
+
+1 program: fstprog sep decl_seq FINISH
+
+2 fstprog: sep begin instr_seq HALT
+
+3 begin: START SPACE IMMED ENDLINE
+
+4 sep: sep ENDLINE
+5    | ε
+
+6 instr_seq: instr_seq instr sep
+7          | ε
+
+8 decl_seq: decl_seq decl sep
+9         | ε
+
+10 instr: op
+11      | op3rlog
+12      | op3ilog
+13      | TRAPINT
+14      | LABEL
+
+15 decl: LABEL SPACE INTASSIGN SPACE IMMED
+16     | LABEL SPACE STRASSIGN SPACE STRING
+
+17 op3rlog: ADD SPACE REGISTER OP_SEP REGISTER OP_SEP REGISTER
+18        | AND SPACE REGISTER OP_SEP REGISTER OP_SEP REGISTER
+
+19 op3ilog: ADD SPACE REGISTER OP_SEP REGISTER OP_SEP IMMED
+20        | AND SPACE REGISTER OP_SEP REGISTER OP_SEP IMMED
+
+21 op: OPCODE3I SPACE REGISTER OP_SEP REGISTER OP_SEP IMMED
+22   | OPCODE2R SPACE REGISTER OP_SEP REGISTER
+23   | OPCODE2I SPACE REGISTER OP_SEP offset
+24   | OPCODE1R SPACE REGISTER
+25   | OPCODE1I SPACE offset
+26   | BR SPACE offset
+
+27 offset: LABEL
+28       | IMMED
+```
+
+The associated LALR parser is as follows:\
+\
+![lc3parser](https://github.com/Samuele95/LC3VM/assets/94041647/85ee525e-b2c2-4325-874f-d455ef0a3bf3)
 
 ## File exchange
