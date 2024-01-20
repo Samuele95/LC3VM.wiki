@@ -8,7 +8,7 @@ basic interpreter as the Java Virtual Machine to the most complexe ones as a
 QEMU/KVM instance. In the project repository, you can find a .pdf document describing the whole 
 LC-3 ISA Architecture. It is stored inside the ```resources``` folder.
 
-As an example, here is a sample description of an ADD operation in the LC-3 ISA
+Here is a sample description of an ADD operation in the LC-3 ISA
 Architecture, in both Register mode and Immediate mode:
 
     Register mode (Mode bit 0):
