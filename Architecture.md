@@ -1,6 +1,9 @@
 # Software architecture
 Application is divided into four autonomous modules as follows
 
+![arch](https://github.com/Samuele95/LC3VM/assets/94041647/412f9a9a-1bb7-4f2e-a788-77662a886cd0)
+
+
 # Technologies used
 The following technologies, tools and project have been used:
 - C language, with POSIX libraries;
