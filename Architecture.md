@@ -3,6 +3,7 @@ Application is divided into four autonomous modules as follows
 
 ![arch](https://github.com/Samuele95/LC3VM/assets/94041647/412f9a9a-1bb7-4f2e-a788-77662a886cd0)
 
+Implementation details are given in the ![About](https://github.com/Samuele95/LC3VM/wiki/About) section
 
 # Technologies used
 The following technologies, tools and project have been used:
