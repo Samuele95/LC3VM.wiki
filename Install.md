@@ -26,3 +26,6 @@ To uninstall the whole program, use the ```make clean``` command.
 From the ```LC3VM``` folder, in the terminal shell type: 
 - ```./os gui``` to launch the GTK user interface version of the program;
 - ```./os cline``` to launch the Terminal User Interface version of the program.
+
+## Sample programs
+Sample source files are available in the ```resources``` folder. 
