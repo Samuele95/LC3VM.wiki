@@ -12,6 +12,8 @@ From the ```file``` menu entry, a file chooser dialog may be accessed to open an
 ### Run programs
 Be careful to choose an object file when running a program. The program will require a shutdown if you accidentally decide to run a ```.lc3``` source file, due to the inner mechanisms of the program execution module which can't release the acquired lock on virtual shared memory. This feature will be fixed in a future update.
 
+**Program output results in a snapshot of the virtual machine's registry set status, displaying their content. The values are given in hexadecimal format**
+
 ### Send and receive files
 The ```connect``` menu entry opens a dialog through which you can decide to send a file to a LC3VM process running in a host within the same network or to receive a file from another process. When sending a file, you must give the IP address of the machine you wish to send a file to.
 
