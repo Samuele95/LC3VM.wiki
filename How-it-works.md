@@ -7,7 +7,7 @@ The user interface is split into two main parts:
 ![example4](https://github.com/Samuele95/LC3VM/assets/94041647/4b6dae01-1d8a-404e-906d-a6085b678666)
 
 ### Opening and compiling source files
-From the ```file``` menu entry, a file chooser dialog may be accessed to open an existing file or to create a new one. The opened file may be compiled through the available ```compile``` entry. Shortcuts may be used too.
+From the ```file``` menu entry, a file chooser dialog may be accessed to open an existing file or to create a new one. The opened file may be compiled through the available ```compile``` entry. Shortcuts may be used too. **Be careful not to leave blank spaces after the final ```.END``` directive, because that word signals the end of the source file. Any character or whitespace following it will result in a compilation error**
 
 ### Run programs
 Be careful to choose an object file when running a program. The program will require a shutdown if you accidentally decide to run a ```.lc3``` source file, due to the inner mechanisms of the program execution module which can't release the acquired lock on virtual shared memory. This feature will be fixed in a future update.
